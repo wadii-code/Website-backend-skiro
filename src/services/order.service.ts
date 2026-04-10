@@ -226,6 +226,14 @@ export async function adminListOrders(query: {
 }
 
 export async function updateOrderStatus(id: string, status: OrderStatus) {
+  const order = await prisma.order.findUnique({
+    where: { id },
+  })
+
+  if (!order) {
+    throw notFound('Order')
+  }
+
   return prisma.order.update({
     where: { id },
     data: { status },

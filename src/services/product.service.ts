@@ -196,8 +196,14 @@ export async function updateProduct(id: string, data: any) {
       }),
       ...(variants && {
         variants: {
-          deleteMany: {},
-          create: variants,
+          deleteMany: {
+            NOT: variants.map((v: any) => ({ sku: v.sku })),
+          },
+          upsert: variants.map((v: any) => ({
+            where: { sku: v.sku },
+            update: v,
+            create: v,
+          })),
         },
       }),
     },
