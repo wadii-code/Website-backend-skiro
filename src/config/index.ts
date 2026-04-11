@@ -17,7 +17,7 @@ export const config = {
     accessExpires: process.env.JWT_ACCESS_EXPIRES || '15m',
     refreshExpires: process.env.JWT_REFRESH_EXPIRES || '7d',
   },
-  clientOrigin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
+  clientOrigin: process.env.CLIENT_ORIGIN || 'http://website-backend-skiro.vercel.app',
   uploadDir: process.env.UPLOAD_DIR || 'uploads',
   maxFileSizeMb: parseInt(process.env.MAX_FILE_SIZE_MB || '5', 10),
   supabaseUrl: required('SUPABASE_URL'),

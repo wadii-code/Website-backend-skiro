@@ -76,7 +76,7 @@ const connectDB = async () => {
 if (!process.env.VERCEL) {
   connectDB().then(() => {
     app.listen(config.port, () => {
-      console.log(`\n🚀 Skiro API running on http://localhost:${config.port}\n`)
+      console.log(`\n🚀 Skiro API running on http://website-backend-skiro.vercel.app:${config.port}\n`)
     })
   })
 }
