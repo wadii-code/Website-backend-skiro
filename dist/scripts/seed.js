@@ -86,7 +86,7 @@ async function seed() {
             shortDescription: 'Relaxed wide-leg trousers in breathable linen blend',
             description: 'Effortlessly elegant trousers cut from a premium linen-cotton blend. High waist, wide legs, and a relaxed drape. Side pockets, invisible zip closure.',
             categorySlug: 'bottoms',
-            brand: 'Elara Studio',
+            brand: 'SKIRO Studio',
             price: 89.00,
             compareAtPrice: 120.00,
             isFeatured: true,

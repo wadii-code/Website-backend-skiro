@@ -200,8 +200,14 @@ async function updateProduct(id, data) {
             }),
             ...(variants && {
                 variants: {
-                    deleteMany: {},
-                    create: variants,
+                    deleteMany: {
+                        NOT: variants.map((v) => ({ sku: v.sku })),
+                    },
+                    upsert: variants.map((v) => ({
+                        where: { sku: v.sku },
+                        update: v,
+                        create: v,
+                    })),
                 },
             }),
         },
