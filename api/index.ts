@@ -24,6 +24,7 @@ app.use(
 const allowedOrigins = [
   "https://website-frontend-skiro.vercel.app",
   "http://localhost:3000",
+  "http://localhost:5173",
 ];
 
 app.use(
@@ -87,7 +88,7 @@ const connectDB = async () => {
 if (!process.env.VERCEL) {
   connectDB().then(() => {
     app.listen(config.port, () => {
-      console.log(`\n🚀 Skiro API running on https://website-backend-skiro.vercel.app\n`)
+      console.log(`\n🚀 Skiro API running on http://localhost:${config.port}\n`)
     })
   })
 }
