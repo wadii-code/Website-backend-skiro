@@ -23,7 +23,7 @@ app.use(
 
 app.use(
   cors({
-    origin: config.clientOrigin,
+    origin: "https://website-frontend-skiro.vercel.app",
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
