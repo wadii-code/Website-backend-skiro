@@ -21,14 +21,25 @@ app.use(
   })
 )
 
+const allowedOrigins = [
+  "https://website-frontend-skiro.vercel.app",
+  "http://localhost:3000",
+];
+
 app.use(
   cors({
-    origin: "https://website-frontend-skiro.vercel.app",
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
     credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
   })
-)
+);
 
 app.use(morgan(config.isDev ? 'dev' : 'combined'))
 app.use(express.json({ limit: '10mb' }))
@@ -76,7 +87,7 @@ const connectDB = async () => {
 if (!process.env.VERCEL) {
   connectDB().then(() => {
     app.listen(config.port, () => {
-      console.log(`\n🚀 Skiro API running on http://website-backend-skiro.vercel.app:${config.port}\n`)
+      console.log(`\n🚀 Skiro API running on https://website-backend-skiro.vercel.app\n`)
     })
   })
 }
